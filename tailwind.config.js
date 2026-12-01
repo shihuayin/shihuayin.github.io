@@ -5,11 +5,11 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#6B21A8", // 紫色主色
-        secondary: "#F472B6", // 粉色次要色
-        background: "#1E1E2F", // 深灰背景色
-        card: "#2A2A3C", // 浅灰卡片色
-        text: "#E4E4E7", // 浅色文字
+        primary: "#292929", // 主色
+        secondary: "#686868", // 次要色
+        background: "#faf9f7", // 暖白背景
+        card: "#ffffff", // 卡片背景
+        text: "#292929", // 正文颜色
       },
       fontFamily: {
         mono: ["Roboto Mono", "monospace"], // 等宽字体

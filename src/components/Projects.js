@@ -156,7 +156,7 @@ const ProjectCard = ({ project, featured = false }) => (
             href={project.video}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition"
+            className="inline-flex items-center bg-neutral-800 text-white px-4 py-2 rounded-lg hover:bg-neutral-700 transition"
           >
             {/* <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -174,7 +174,7 @@ const ProjectCard = ({ project, featured = false }) => (
             href={project.poster}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition"
+            className="inline-flex items-center bg-neutral-800 text-white px-4 py-2 rounded-lg hover:bg-neutral-700 transition"
           >
             View Poster
           </a>
