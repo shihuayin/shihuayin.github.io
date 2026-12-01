@@ -2,8 +2,8 @@ import React from "react";
 
 const EducationAndSkills = () => {
   return (
-    <section className="container mx-auto my-10 p-6 bg-card rounded-lg shadow-lg">
-      <h2 className="text-3xl font-bold text-primary mb-4">
+    <section className="education-section">
+      <h2 className="section-heading">
         Education & Skills
       </h2>
       <div className="mb-6">
@@ -15,14 +15,14 @@ const EducationAndSkills = () => {
              w-32
            mr-4 object-contain"
           />
-          <h3 className="text-lg font-bold text-text">
+          <h3 className="education-title">
             Goldsmiths, University of London
           </h3>
         </div>
-        <p className="text-sm text-gray-400">
+        <p className="education-date">
           Computer Science | Bachelor | September 2022 – June 2025
         </p>
-        <p className="text-text mt-2">
+        <p className="education-copy">
           Course Modules: Web Development, Databases and the Web, Software
           Design and Development, Object Oriented Programming, Programming with
           Data, Agile Software Projects, Artificial Intelligence.

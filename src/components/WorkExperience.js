@@ -4,29 +4,29 @@ const WorkExperience = () => {
   return (
     <section
       aria-labelledby="work-experience-heading"
-      className="mt-10 text-left"
+      className="resume-section experience-section"
     >
       <h2
         id="work-experience-heading"
-        className="text-2xl font-semibold text-indigo-400 border-b border-gray-700 pb-3 mb-4"
+        className="section-heading"
       >
         Work Experience
       </h2>
-      <article className="bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-md">
+      <article className="experience-card">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
           <div>
-            <h3 className="text-xl font-bold text-gray-100">
+            <h3 className="experience-role">
               Software Developer
             </h3>
-            <p className="text-indigo-400 mt-1 font-medium">CybaVerse</p>
+            <p className="experience-company">CybaVerse</p>
           </div>
-          <p className="text-sm text-gray-400 sm:text-right sm:shrink-0">
+          <p className="experience-date">
             <time dateTime="2025-07">July 2025</time>
             {" – "}
             <time dateTime="2026-11">November 2026</time>
           </p>
         </div>
-        <ul className="list-disc pl-5 mt-5 space-y-3 text-gray-300 leading-relaxed">
+        <ul className="experience-details">
           <li>
             Developed and maintained the front end of a multi-tenant cybersecurity
             SaaS platform with React and JavaScript, building reusable shared
