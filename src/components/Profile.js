@@ -31,12 +31,14 @@ const Profile = () => {
       <div className="mt-8 text-center relative z-10">
         <h3 className="text-2xl font-semibold text-indigo-400">About Me</h3>
         <p className="text-gray-300 mt-4 leading-relaxed">
-          Software Developer with professional experience building full-stack web
-          applications using React, JavaScript, Python and FastAPI. Experienced in
-          developing interactive dashboards, reusable UI components and RESTful APIs.
-          I enjoy collaborating with product managers and designers to turn ideas
-          into practical, user-friendly features and solving problems across
-          frontend and backend systems.
+          Full-stack Software Developer with around 1.5 years of commercial
+          experience developing a multi-tenant cybersecurity SaaS platform. My work
+          spans responsive interfaces and reusable components with React and
+          JavaScript, RESTful APIs with Python and FastAPI, and service integration
+          within a microservices architecture. I collaborate with product managers,
+          designers and engineers to deliver features from design and development
+          through testing to release, including asset management, onboarding and
+          PDF reporting, with a focus on code quality and consistent user experiences.
         </p>
 
         <WorkExperience />
