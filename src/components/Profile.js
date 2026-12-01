@@ -34,14 +34,14 @@ const Profile = () => {
             About Me
           </h2>
           <p className="text-gray-300 leading-relaxed">
-            Full-stack Software Developer with around 1.5 years of commercial
-            experience developing a multi-tenant cybersecurity SaaS platform. My work
-            spans responsive interfaces and reusable components with React and
-            JavaScript, RESTful APIs with Python and FastAPI, and service integration
-            within a microservices architecture. I collaborate with product managers,
-            designers and engineers to deliver features from design and development
-            through testing to release, including asset management, onboarding and
-            PDF reporting, with a focus on code quality and consistent user experiences.
+            Full-stack Software Developer with commercial experience building
+            multi-tenant SaaS applications in the cybersecurity sector. Experienced
+            in developing responsive user interfaces with React and JavaScript,
+            designing RESTful APIs with Python and FastAPI, and integrating services
+            within a microservices architecture. I work closely with product,
+            design and engineering teams throughout the software development
+            lifecycle, with a focus on maintainable code, reliable functionality
+            and a consistent user experience.
           </p>
         </section>
 
