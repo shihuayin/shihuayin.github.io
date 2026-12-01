@@ -3,7 +3,7 @@ import WorkExperience from "./WorkExperience";
 
 const Profile = () => {
   return (
-    <section className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-10 mx-auto mt-12 w-11/12 max-w-4xl relative overflow-hidden">
+    <section className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-6 sm:p-10 mx-auto mt-12 w-11/12 max-w-4xl relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-tr from-purple-500 to-pink-600 rounded-full blur-3xl opacity-25 transform -translate-x-1/3 -translate-y-1/3 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-56 h-56 bg-gradient-to-tl from-blue-500 to-indigo-600 rounded-full blur-3xl opacity-25 transform translate-x-1/4 translate-y-1/4 animate-pulse"></div>
@@ -28,16 +28,22 @@ const Profile = () => {
       </div>
 
       {/* About Section */}
-      <div className="mt-8 text-center relative z-10">
-        <h3 className="text-2xl font-semibold text-indigo-400">About Me</h3>
-        <p className="text-gray-300 mt-4 leading-relaxed">
-          Software Developer with professional experience building full-stack web
-          applications using React, JavaScript, Python and FastAPI. Experienced in
-          developing interactive dashboards, reusable UI components and RESTful APIs.
-          I enjoy collaborating with product managers and designers to turn ideas
-          into practical, user-friendly features and solving problems across
-          frontend and backend systems.
-        </p>
+      <div className="mt-10 text-center relative z-10">
+        <section aria-labelledby="about-me-heading" className="text-left">
+          <h2 id="about-me-heading" className="text-2xl font-semibold text-indigo-400 border-b border-gray-700 pb-3 mb-4">
+            About Me
+          </h2>
+          <p className="text-gray-300 leading-relaxed">
+            Full-stack Software Developer with commercial experience building
+            multi-tenant SaaS applications in the cybersecurity sector. Experienced
+            in developing responsive user interfaces with React and JavaScript,
+            designing RESTful APIs with Python and FastAPI, and integrating services
+            within a microservices architecture. I work closely with product,
+            design and engineering teams throughout the software development
+            lifecycle, with a focus on maintainable code, reliable functionality
+            and a consistent user experience.
+          </p>
+        </section>
 
         <WorkExperience />
 
