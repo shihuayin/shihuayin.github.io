@@ -78,10 +78,10 @@ const Projects = () => {
   ];
 
   return (
-    <section className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-10 mx-auto mt-12 w-11/12 max-w-6xl">
+    <section className="projects-section">
       {projects.map((group, gi) => (
         <div key={group.category} className="mb-10">
-          <h3 className="text-2xl font-bold text-purple-300 mb-6 text-center">
+          <h3 className="section-heading">
             {group.category}
           </h3>
 
@@ -111,8 +111,8 @@ const Projects = () => {
 };
 
 const ProjectCard = ({ project, featured = false }) => (
-  <div className={`project-card ${featured ? "project-card--featured" : ""} flex h-full flex-col bg-gray-800 p-6 rounded-2xl shadow-md hover:shadow-lg transform hover:-translate-y-2 transition duration-300`}>
-    <h4 className="project-card__title text-xl font-semibold text-purple-300 mb-2">
+  <div className={`project-card ${featured ? "project-card--featured" : ""} flex h-full flex-col`}>
+    <h4 className="project-card__title">
       <a
         href={project.link}
         target={project.link !== "#" ? "_blank" : "_self"}
@@ -126,13 +126,13 @@ const ProjectCard = ({ project, featured = false }) => (
       {project.tech.map((t) => (
         <span
           key={t}
-          className="bg-purple-600 text-gray-200 text-xs px-2 py-1 rounded-full"
+          className="tech-tag"
         >
           {t}
         </span>
       ))}
     </div>
-    <ul className="project-card__description text-gray-400 text-sm mb-4 list-disc list-inside space-y-1">
+    <ul className="project-card__description">
       {project.description.split(";").map((line, idx) => (
         <li key={idx}>{line.trim()}</li>
       ))}
@@ -186,7 +186,7 @@ const ProjectCard = ({ project, featured = false }) => (
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="project-card__link mt-auto self-start inline-flex items-center justify-center px-5 py-2 bg-purple-600 text-white font-semibold rounded-lg shadow-md hover:bg-purple-700 transition"
+        className="project-card__link mt-auto self-start inline-flex items-center"
       >
         <span>View Project</span>
         <svg

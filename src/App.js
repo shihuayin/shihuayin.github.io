@@ -6,14 +6,14 @@ import Projects from "./components/Projects";
 
 function App() {
   return (
-    <div className="bg-background text-text min-h-screen">
+    <div className="portfolio">
       <Header />
       <main>
         <Profile />
         <Projects />
         <EducationAndSkills />
       </main>
-      <footer className="bg-card text-center py-4">
+      <footer className="site-footer">
         <p>© 2026 Shihua Yin. All rights reserved.</p>
       </footer>
     </div>
