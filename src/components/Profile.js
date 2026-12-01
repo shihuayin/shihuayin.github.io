@@ -3,7 +3,7 @@ import WorkExperience from "./WorkExperience";
 
 const Profile = () => {
   return (
-    <section className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-10 mx-auto mt-12 w-11/12 max-w-4xl relative overflow-hidden">
+    <section className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-6 sm:p-10 mx-auto mt-12 w-11/12 max-w-4xl relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-40 h-40 bg-gradient-to-tr from-purple-500 to-pink-600 rounded-full blur-3xl opacity-25 transform -translate-x-1/3 -translate-y-1/3 animate-pulse"></div>
       <div className="absolute bottom-0 right-0 w-56 h-56 bg-gradient-to-tl from-blue-500 to-indigo-600 rounded-full blur-3xl opacity-25 transform translate-x-1/4 translate-y-1/4 animate-pulse"></div>
@@ -28,18 +28,22 @@ const Profile = () => {
       </div>
 
       {/* About Section */}
-      <div className="mt-8 text-center relative z-10">
-        <h3 className="text-2xl font-semibold text-indigo-400">About Me</h3>
-        <p className="text-gray-300 mt-4 leading-relaxed">
-          Full-stack Software Developer with around 1.5 years of commercial
-          experience developing a multi-tenant cybersecurity SaaS platform. My work
-          spans responsive interfaces and reusable components with React and
-          JavaScript, RESTful APIs with Python and FastAPI, and service integration
-          within a microservices architecture. I collaborate with product managers,
-          designers and engineers to deliver features from design and development
-          through testing to release, including asset management, onboarding and
-          PDF reporting, with a focus on code quality and consistent user experiences.
-        </p>
+      <div className="mt-10 text-center relative z-10">
+        <section aria-labelledby="about-me-heading" className="text-left">
+          <h2 id="about-me-heading" className="text-2xl font-semibold text-indigo-400 border-b border-gray-700 pb-3 mb-4">
+            About Me
+          </h2>
+          <p className="text-gray-300 leading-relaxed">
+            Full-stack Software Developer with around 1.5 years of commercial
+            experience developing a multi-tenant cybersecurity SaaS platform. My work
+            spans responsive interfaces and reusable components with React and
+            JavaScript, RESTful APIs with Python and FastAPI, and service integration
+            within a microservices architecture. I collaborate with product managers,
+            designers and engineers to deliver features from design and development
+            through testing to release, including asset management, onboarding and
+            PDF reporting, with a focus on code quality and consistent user experiences.
+          </p>
+        </section>
 
         <WorkExperience />
 

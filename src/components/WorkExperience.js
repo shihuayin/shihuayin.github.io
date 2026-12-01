@@ -8,11 +8,11 @@ const WorkExperience = () => {
     >
       <h2
         id="work-experience-heading"
-        className="text-3xl font-bold text-indigo-400 mb-6"
+        className="text-2xl font-semibold text-indigo-400 border-b border-gray-700 pb-3 mb-4"
       >
         Work Experience
       </h2>
-      <article className="bg-gray-800 p-6 rounded-2xl shadow-md">
+      <article className="bg-gray-800 p-4 sm:p-6 rounded-2xl shadow-md">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
           <div>
             <h3 className="text-xl font-bold text-gray-100">
