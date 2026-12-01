@@ -4,7 +4,7 @@ const WorkExperience = () => {
   return (
     <section
       aria-labelledby="work-experience-heading"
-      className="bg-gray-900 text-gray-100 rounded-3xl shadow-2xl p-6 sm:p-10 mx-auto mt-12 w-11/12 max-w-4xl"
+      className="mt-10 text-left"
     >
       <h2
         id="work-experience-heading"

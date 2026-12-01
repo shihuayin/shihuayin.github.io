@@ -1,4 +1,5 @@
 import React from "react";
+import WorkExperience from "./WorkExperience";
 
 const Profile = () => {
   return (
@@ -37,6 +38,18 @@ const Profile = () => {
           into practical, user-friendly features and solving problems across
           frontend and backend systems.
         </p>
+
+        <WorkExperience />
+
+        <div className="flex justify-center mt-10 relative z-10">
+          <a
+            href={`${process.env.PUBLIC_URL}/SHIHUAYIN_CV.pdf`}
+            download="SHIHUAYIN_CV.pdf"
+            className="inline-flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-6 rounded-full shadow-md hover:shadow-xl transform hover:scale-105 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
+          >
+            Download CV
+          </a>
+        </div>
 
         {/* Skills Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-10">
@@ -94,15 +107,7 @@ const Profile = () => {
         </div>
       </div>
 
-      <div className="flex justify-center mt-10 relative z-10">
-        <a
-          href={`${process.env.PUBLIC_URL}/SHIHUAYIN_CV.pdf`}
-          download="SHIHUAYIN_CV.pdf"
-          className="inline-flex items-center justify-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-6 rounded-full shadow-md hover:shadow-xl transform hover:scale-105 transition duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900"
-        >
-          Download CV
-        </a>
-      </div>
+
     </section>
   );
 };

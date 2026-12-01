@@ -1,7 +1,6 @@
 import React from "react";
 import Header from "./components/Header";
 import Profile from "./components/Profile";
-import WorkExperience from "./components/WorkExperience";
 import EducationAndSkills from "./components/EducationAndSkills";
 import Projects from "./components/Projects";
 
@@ -11,7 +10,6 @@ function App() {
       <Header />
       <main>
         <Profile />
-        <WorkExperience />
         <Projects />
         <EducationAndSkills />
       </main>
