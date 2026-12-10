@@ -1,4 +1,5 @@
 import "./Projects.css";
+import antinode from "../assets/antinode.png";
 import RN1 from "../assets/RN1.png";
 import RN2 from "../assets/RN2.png";
 import RN3 from "../assets/RN3.png";
@@ -57,6 +58,27 @@ const Projects = () => {
       ],
     },
     {
+      category: "WebGL Project",
+      items: [
+        {
+          title: "Antinode",
+          tech: [
+            "React",
+            "TypeScript",
+            "Three.js",
+            "React Three Fiber",
+            "GLSL",
+            "Vite",
+          ],
+          description:
+            "An interactive WebGL piece: click the floor to send waves;Where the waves interfere strongly enough, a hidden catenary chain net is revealed;A GPU wave-equation simulation in custom GLSL drives the reveal;Shareable prints and replay links, with adaptive quality for laptop GPUs",
+          link: "https://antinode-sooty.vercel.app/",
+          code: "https://github.com/shihuayin/antinode",
+          images: [antinode],
+        },
+      ],
+    },
+    {
       category: "Python Projects",
       items: [
         {
@@ -79,33 +101,37 @@ const Projects = () => {
 
   return (
     <section className="projects-section">
-      {projects.map((group, gi) => (
-        <div key={group.category} className="mb-10">
-          <h3 className="section-heading">
-            {group.category}
-          </h3>
+      {projects.map((group) => {
+        const singleColumn =
+          group.category === "Mobile Application Project" ||
+          group.category === "WebGL Project";
 
-          {gi === 0 ? (
-            <div className="personal-projects-grid">
-              {group.items.map((p) => (
-                <ProjectCard key={p.title} project={p} featured />
-              ))}
-            </div>
-          ) : (
-            <div
-              className={
-                gi === 1
-                  ? "grid grid-cols-1 gap-4"
-                  : "grid grid-cols-1 sm:grid-cols-2 gap-4"
-              }
-            >
-              {group.items.map((p) => (
-                <ProjectCard key={p.title} project={p} />
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
+        return (
+          <div key={group.category} className="mb-10">
+            <h3 className="section-heading">{group.category}</h3>
+
+            {group.category === "Personal Projects" ? (
+              <div className="personal-projects-grid">
+                {group.items.map((p) => (
+                  <ProjectCard key={p.title} project={p} featured />
+                ))}
+              </div>
+            ) : (
+              <div
+                className={
+                  singleColumn
+                    ? "grid grid-cols-1 gap-4"
+                    : "grid grid-cols-1 sm:grid-cols-2 gap-4"
+                }
+              >
+                {group.items.map((p) => (
+                  <ProjectCard key={p.title} project={p} />
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </section>
   );
 };
@@ -137,7 +163,14 @@ const ProjectCard = ({ project, featured = false }) => (
         <li key={idx}>{line.trim()}</li>
       ))}
     </ul>
-    {project.images && (
+    {project.images?.length === 1 && (
+      <img
+        src={project.images[0]}
+        alt={`${project.title} preview`}
+        className="rounded-lg shadow-md w-full object-cover mb-4"
+      />
+    )}
+    {project.images?.length > 1 && (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
         {project.images.map((src, i) => (
           <img
@@ -181,29 +214,80 @@ const ProjectCard = ({ project, featured = false }) => (
         )}
       </div>
     )}
-    {project.link !== "#" && (
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="project-card__link mt-auto self-start inline-flex items-center"
-      >
-        <span>View Project</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 ml-2"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+    {project.code ? (
+      <div className="mt-auto self-start flex flex-wrap gap-2">
+        {project.link !== "#" && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-card__link inline-flex items-center"
+          >
+            <span>View Project</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4 ml-2"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
+            </svg>
+          </a>
+        )}
+        <a
+          href={project.code}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-card__link inline-flex items-center"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M17 8l4 4m0 0l-4 4m4-4H3"
-          />
-        </svg>
-      </a>
+          <span>View Code</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4 ml-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            />
+          </svg>
+        </a>
+      </div>
+    ) : (
+      project.link !== "#" && (
+        <a
+          href={project.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-card__link mt-auto self-start inline-flex items-center"
+        >
+          <span>View Project</span>
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4 ml-2"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            />
+          </svg>
+        </a>
+      )
     )}
   </div>
 );
