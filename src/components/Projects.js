@@ -42,22 +42,6 @@ const Projects = () => {
       ],
     },
     {
-      category: "Mobile Application Project",
-      items: [
-        {
-          title: "TravelMate",
-          tech: ["React Native", "Firebase", "Expo", "JavaScript (ES6+)"],
-          description:
-            "Manage trips: expenses, packing lists, photos;Secure auth via Firebase;Modular navigation stacks for easy maintenance",
-          link: "#",
-          video:
-            "https://drive.google.com/file/d/1xtxHF7GIjDutTS-WNYSdjXf2DQK25Lbt/view?usp=sharing",
-          images: [RN1, RN2, RN3, RN4],
-          poster: poster,
-        },
-      ],
-    },
-    {
       category: "WebGL Project",
       items: [
         {
@@ -73,8 +57,23 @@ const Projects = () => {
           description:
             "An interactive WebGL piece: click the floor to send waves;Where the waves interfere strongly enough, a hidden catenary chain net is revealed;A GPU wave-equation simulation in custom GLSL drives the reveal;Shareable prints and replay links, with adaptive quality for laptop GPUs",
           link: "https://antinode-sooty.vercel.app/",
-          code: "https://github.com/shihuayin/antinode",
           images: [antinode],
+        },
+      ],
+    },
+    {
+      category: "Mobile Application Project",
+      items: [
+        {
+          title: "TravelMate",
+          tech: ["React Native", "Firebase", "Expo", "JavaScript (ES6+)"],
+          description:
+            "Manage trips: expenses, packing lists, photos;Secure auth via Firebase;Modular navigation stacks for easy maintenance",
+          link: "#",
+          video:
+            "https://drive.google.com/file/d/1xtxHF7GIjDutTS-WNYSdjXf2DQK25Lbt/view?usp=sharing",
+          images: [RN1, RN2, RN3, RN4],
+          poster: poster,
         },
       ],
     },
@@ -214,80 +213,29 @@ const ProjectCard = ({ project, featured = false }) => (
         )}
       </div>
     )}
-    {project.code ? (
-      <div className="mt-auto self-start flex flex-wrap gap-2">
-        {project.link !== "#" && (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="project-card__link inline-flex items-center"
-          >
-            <span>View Project</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4 ml-2"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M17 8l4 4m0 0l-4 4m4-4H3"
-              />
-            </svg>
-          </a>
-        )}
-        <a
-          href={project.code}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-card__link inline-flex items-center"
+    {project.link !== "#" && (
+      <a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="project-card__link mt-auto self-start inline-flex items-center"
+      >
+        <span>View Project</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-4 w-4 ml-2"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
         >
-          <span>View Code</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 ml-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </a>
-      </div>
-    ) : (
-      project.link !== "#" && (
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="project-card__link mt-auto self-start inline-flex items-center"
-        >
-          <span>View Project</span>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 ml-2"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </a>
-      )
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M17 8l4 4m0 0l-4 4m4-4H3"
+          />
+        </svg>
+      </a>
     )}
   </div>
 );
