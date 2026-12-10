@@ -1,15 +1,9 @@
 import React from "react";
 
 const Header = () => (
-  <header className="g">
-    <span className="id mono">Shihua Yin / Full-stack</span>
-    <nav className="mono" aria-label="Primary">
-      <a href="#work"><b>W</b>Work</a>
-      <a href="#about"><b>A</b>About</a>
-      <a href="#experience"><b>E</b>Experience</a>
-      <a href="#contact"><b>C</b>Contact</a>
-    </nav>
-    <a className="contact-m mono" href="#contact">Contact ↗</a>
+  <header className="site-header">
+    <a href="/" className="site-wordmark" aria-label="Shihua Yin home">SY<span>.</span></a>
+    <a className="contact-link" href="mailto:shihuaok@gmail.com">Contact <span aria-hidden="true">↗</span></a>
   </header>
 );
 
