@@ -1,4 +1,5 @@
 import "./Projects.css";
+import antinode from "../assets/antinode.png";
 import RN1 from "../assets/RN1.png";
 import RN2 from "../assets/RN2.png";
 import RN3 from "../assets/RN3.png";
@@ -10,6 +11,22 @@ const Projects = () => {
     {
       category: "Personal Projects",
       items: [
+        {
+          title: "Antinode",
+          tech: [
+            "React",
+            "TypeScript",
+            "Three.js",
+            "React Three Fiber",
+            "GLSL",
+            "Vite",
+          ],
+          description:
+            "An interactive WebGL piece: click the floor to send waves;Where the waves interfere strongly enough, a hidden catenary chain net is revealed;A GPU wave-equation simulation in custom GLSL drives the reveal;Shareable prints and replay links, with adaptive quality for laptop GPUs",
+          link: "https://antinode-sooty.vercel.app/",
+          code: "https://github.com/shihuayin/antinode",
+          images: [antinode],
+        },
         {
           title: "Violet Expense",
           tech: ["React", "FastAPI", "MongoDB", "Docker", "AWS"],
@@ -110,102 +127,112 @@ const Projects = () => {
   );
 };
 
-const ProjectCard = ({ project, featured = false }) => (
-  <div className={`project-card ${featured ? "project-card--featured" : ""} flex h-full flex-col`}>
-    <h4 className="project-card__title">
-      <a
-        href={project.link}
-        target={project.link !== "#" ? "_blank" : "_self"}
-        rel={project.link !== "#" ? "noopener noreferrer" : ""}
-        className={project.link !== "#" ? "hover:underline" : ""}
-      >
-        {project.title}
-      </a>
-    </h4>
-    <div className="project-card__tags mb-3 flex flex-wrap gap-2">
-      {project.tech.map((t) => (
-        <span
-          key={t}
-          className="tech-tag"
+const ActionLink = ({ href, label }) => (
+  <a
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="project-card__link inline-flex items-center"
+  >
+    <span>{label}</span>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-4 w-4 ml-2"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={2}
+        d="M17 8l4 4m0 0l-4 4m4-4H3"
+      />
+    </svg>
+  </a>
+);
+
+const ProjectCard = ({ project, featured = false }) => {
+  const hasLiveLink = project.link !== "#";
+  const singleImage = project.images?.length === 1;
+
+  return (
+    <div className={`project-card ${featured ? "project-card--featured" : ""} flex h-full flex-col`}>
+      <h4 className="project-card__title">
+        <a
+          href={project.link}
+          target={hasLiveLink ? "_blank" : "_self"}
+          rel={hasLiveLink ? "noopener noreferrer" : ""}
+          className={hasLiveLink ? "hover:underline" : ""}
         >
-          {t}
-        </span>
-      ))}
-    </div>
-    <ul className="project-card__description">
-      {project.description.split(";").map((line, idx) => (
-        <li key={idx}>{line.trim()}</li>
-      ))}
-    </ul>
-    {project.images && (
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-        {project.images.map((src, i) => (
-          <img
-            key={i}
-            src={src}
-            alt={`${project.title} ${i + 1}`}
-            className="rounded-lg shadow-md w-full object-cover"
-          />
+          {project.title}
+        </a>
+      </h4>
+      <div className="project-card__tags mb-3 flex flex-wrap gap-2">
+        {project.tech.map((t) => (
+          <span key={t} className="tech-tag">
+            {t}
+          </span>
         ))}
       </div>
-    )}
-    {(project.video || project.poster) && (
-      <div className="flex justify-center gap-4 mb-4">
-        {project.video && (
-          <a
-            href={project.video}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-neutral-800 text-white px-4 py-2 rounded-lg hover:bg-neutral-700 transition"
-          >
-            {/* <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5 mr-2"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-            >
-              <path d="M4 4v12l12-6L4 4z" />
-            </svg> */}
-            Watch Video
-          </a>
+      <div className="project-card__body">
+        <ul className="project-card__description">
+          {project.description.split(";").map((line, idx) => (
+            <li key={idx}>{line.trim()}</li>
+          ))}
+        </ul>
+        {singleImage && (
+          <img
+            src={project.images[0]}
+            alt={`${project.title} preview`}
+            className="project-card__thumb mb-4 mt-4 w-full rounded-lg object-cover shadow-md"
+          />
         )}
-        {project.poster && (
-          <a
-            href={project.poster}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-neutral-800 text-white px-4 py-2 rounded-lg hover:bg-neutral-700 transition"
-          >
-            View Poster
-          </a>
+        {project.images && project.images.length > 1 && (
+          <div className="mb-4 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
+            {project.images.map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt={`${project.title} ${i + 1}`}
+                className="w-full rounded-lg object-cover shadow-md"
+              />
+            ))}
+          </div>
         )}
       </div>
-    )}
-    {project.link !== "#" && (
-      <a
-        href={project.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="project-card__link mt-auto self-start inline-flex items-center"
-      >
-        <span>View Project</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4 ml-2"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M17 8l4 4m0 0l-4 4m4-4H3"
-          />
-        </svg>
-      </a>
-    )}
-  </div>
-);
+      {(project.video || project.poster) && (
+        <div className="mb-4 flex justify-center gap-4">
+          {project.video && (
+            <a
+              href={project.video}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-neutral-800 px-4 py-2 text-white transition hover:bg-neutral-700"
+            >
+              Watch Video
+            </a>
+          )}
+          {project.poster && (
+            <a
+              href={project.poster}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg bg-neutral-800 px-4 py-2 text-white transition hover:bg-neutral-700"
+            >
+              View Poster
+            </a>
+          )}
+        </div>
+      )}
+      {(hasLiveLink || project.code) && (
+        <div className="project-card__actions mt-auto flex flex-wrap gap-2 self-start">
+          {hasLiveLink && <ActionLink href={project.link} label="View Project" />}
+          {project.code && <ActionLink href={project.code} label="View Code" />}
+        </div>
+      )}
+    </div>
+  );
+};
 
 export default Projects;
