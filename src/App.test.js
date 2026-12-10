@@ -4,7 +4,7 @@ import App from './App';
 test('links the Atlas GIS project to its live demo', () => {
   render(<App />);
   const projectLink = screen.getByRole('link', {
-    name: 'Atlas | Bristol Infrastructure Explorer',
+    name: /open project: atlas/i,
   });
   expect(projectLink).toHaveAttribute(
     'href',
