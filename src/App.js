@@ -1,21 +1,35 @@
 import React from "react";
 import Header from "./components/Header";
-import Profile from "./components/Profile";
-import EducationAndSkills from "./components/EducationAndSkills";
+import Profile, { HeroIntro } from "./components/Profile";
+import WorkExperience from "./components/WorkExperience";
 import Projects from "./components/Projects";
+import EducationAndSkills from "./components/EducationAndSkills";
+import Footer from "./components/Footer";
 
 function App() {
   return (
-    <div className="portfolio">
-      <Header />
+    <div className="page ln ln2">
+      <div className="rails" aria-hidden="true">
+        <i className="rl" />
+        <i className="rr" />
+      </div>
+      <div className="grain" aria-hidden="true" />
+      <div className="glow glow--exp" aria-hidden="true" />
+      <div className="glow glow--work" aria-hidden="true" />
+      <div className="glow glow--end" aria-hidden="true" />
+
+      <section className="hero" id="top">
+        <Header />
+        <HeroIntro />
+      </section>
+
       <main>
         <Profile />
+        <WorkExperience />
         <Projects />
         <EducationAndSkills />
+        <Footer />
       </main>
-      <footer className="site-footer">
-        <p>© 2026 Shihua Yin. All rights reserved.</p>
-      </footer>
     </div>
   );
 }
