@@ -16,37 +16,36 @@ const WorkExperience = () => {
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-6">
           <div>
             <h3 className="experience-role">
-              Software Developer
+              Full Stack Software Developer
             </h3>
             <p className="experience-company">CybaVerse</p>
           </div>
-          <p className="experience-date">
-            <time dateTime="2025-07">July 2025</time>
+          <p className="experience-date sm:text-right">
+            <span className="block">Portsmouth, UK</span>
+            <time dateTime="2025-07">Jul 2025</time>
             {" – "}
-            <time dateTime="2026-11">November 2026</time>
+            <time dateTime="2026-11">Nov 2026</time>
           </p>
         </div>
         <ul className="experience-details">
           <li>
-            Developed and maintained the front end of a multi-tenant cybersecurity
-            SaaS platform with React and JavaScript, building reusable shared
-            components to deliver consistent product pages.
+            Developed and iterated full-stack features for a microservices SaaS
+            platform in an agile environment, translating product designs into
+            responsive interfaces and owning feature delivery.
           </li>
           <li>
-            Built RESTful APIs with Python and FastAPI, handling cross-service
-            communication within a microservices architecture.
+            Built reusable React and JavaScript UI components—including data
+            tables, a rich text editor, and interactive charts—maintaining design
+            and interaction consistency across the platform.
           </li>
           <li>
-            Delivered core full-stack features, including Asset Manager, template
-            management, first-login onboarding and PDF report generation.
+            Designed and maintained backend RESTful APIs and services with Python,
+            FastAPI, Pydantic, and MongoDB, supporting frontend-backend integration
+            and third-party LLM API integration.
           </li>
           <li>
-            Implemented encrypted storage and retrieval of penetration-test
-            credentials through a dedicated secrets service.
-          </li>
-          <li>
-            Collaborated with product managers, designers and engineers to take
-            features from design through implementation to delivery.
+            Collaborated closely with product designers, platform engineers, and
+            tech leads using Git, code reviews, and technical documentation.
           </li>
         </ul>
       </article>

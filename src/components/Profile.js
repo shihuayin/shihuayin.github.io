@@ -3,24 +3,20 @@ import WorkExperience from "./WorkExperience";
 
 const skills = [
   [
-    "Programming Languages",
-    "JavaScript, Python, HTML5, CSS3"
+    "Frontend",
+    "JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, HTML5, CSS3, Vite"
   ],
   [
-    "Frontend Development",
-    "React, React Router, Context API, React Native, Recharts, Tailwind CSS, Reusable UI Components, Figma-to-Code"
+    "3D & Visualisation",
+    "Three.js, React Three Fiber, WebGL, GLSL, Leaflet, Recharts"
   ],
   [
-    "Backend Development",
-    "Python, FastAPI, Pydantic, Node.js, Express.js, RESTful APIs"
+    "Backend & Databases",
+    "Python, FastAPI, Pydantic, RESTful APIs, Microservices, MongoDB, PostgreSQL, SQL"
   ],
   [
-    "Databases",
-    "MySQL, MongoDB, Firebase"
-  ],
-  [
-    "Development & Deployment",
-    "Git, GitHub, Vite, Amazon S3, Docker, Nginx, GitHub Actions"
+    "Cloud, DevOps & AI",
+    "AWS (S3, Lightsail), Docker, Git, GitHub Actions (CI/CD), Nginx, LLM / OpenAI API Integration"
   ]
 ];
 
@@ -50,8 +46,8 @@ const Profile = () => (
     </section>
     <WorkExperience />
     <div className="cv-action">
-      <a href={`${process.env.PUBLIC_URL}/SHIHUAYIN_CV.pdf`} download="SHIHUAYIN_CV.pdf" className="primary-button">
-        Download CV <span aria-hidden="true">↓</span>
+      <a href="mailto:shihuaok@gmail.com" className="primary-button">
+        Contact Me <span aria-hidden="true">↗</span>
       </a>
     </div>
     <div className="skills-grid">
