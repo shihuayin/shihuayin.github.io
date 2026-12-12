@@ -1,5 +1,6 @@
 import "./Projects.css";
 import antinode from "../assets/antinode.png";
+import cornerstone from "../assets/cornerstone.png";
 import RN1 from "../assets/RN1.png";
 import RN2 from "../assets/RN2.png";
 import RN3 from "../assets/RN3.png";
@@ -58,6 +59,21 @@ const Projects = () => {
             "An interactive WebGL piece: click the floor to send waves;Where the waves interfere strongly enough, a hidden catenary chain net is revealed;A GPU wave-equation simulation in custom GLSL drives the reveal;Shareable prints and replay links, with adaptive quality for laptop GPUs",
           link: "https://antinode-sooty.vercel.app/",
           images: [antinode],
+        },
+        {
+          title: "Cornerstone · Modular Street",
+          tech: [
+            "React",
+            "TypeScript",
+            "Three.js",
+            "React Three Fiber",
+            "WebGL",
+            "Vite",
+          ],
+          description:
+            "Interactive 3D London corner modular architectural configurator. Supports magnetic snap assembly, smooth floor-by-floor explode view, synced 2D architectural plan, real-time sun angle lighting, and live engineering metrics (GFA, BOM parts, daylight %, and material breakdown).",
+          link: "https://cornerstone-woad.vercel.app/",
+          images: [cornerstone],
         },
       ],
     },
