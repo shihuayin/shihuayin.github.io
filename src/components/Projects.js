@@ -71,7 +71,7 @@ const Projects = () => {
             "Vite",
           ],
           description:
-            "Interactive 3D London corner modular architectural configurator. Supports magnetic snap assembly, smooth floor-by-floor explode view, synced 2D architectural plan, real-time sun angle lighting, and live engineering metrics (GFA, BOM parts, daylight %, and material breakdown).",
+            "Interactive 3D London corner modular architectural configurator with synced 3D, 2D, and Explode views, glowing magnetic snap slots, real-time sun lighting, live engineering metrics, and PNG export.",
           link: "https://cornerstone-woad.vercel.app/",
           images: [cornerstone],
         },
