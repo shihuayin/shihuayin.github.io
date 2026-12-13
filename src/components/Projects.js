@@ -1,6 +1,7 @@
 import "./Projects.css";
 import antinode from "../assets/antinode.png";
 import cornerstone from "../assets/cornerstone.png";
+import cornerstoneDemo from "../assets/cornerstone-demo-en.mp4";
 import RN1 from "../assets/RN1.png";
 import RN2 from "../assets/RN2.png";
 import RN3 from "../assets/RN3.png";
@@ -74,6 +75,7 @@ const Projects = () => {
             "Interactive 3D London corner modular architectural configurator with synced 3D, 2D, and Explode views, glowing magnetic snap slots, real-time sun lighting, live engineering metrics, and PNG export.",
           link: "https://cornerstone-woad.vercel.app/",
           images: [cornerstone],
+          previewVideo: cornerstoneDemo,
         },
       ],
     },
@@ -178,12 +180,29 @@ const ProjectCard = ({ project, featured = false }) => (
         <li key={idx}>{line.trim()}</li>
       ))}
     </ul>
-    {project.images?.length === 1 && (
-      <img
-        src={project.images[0]}
-        alt={`${project.title} preview`}
-        className="rounded-lg shadow-md w-full object-cover mb-4"
+    {project.previewVideo ? (
+      <video
+        src={project.previewVideo}
+        poster={project.images?.[0]}
+        width={1280}
+        height={720}
+        autoPlay
+        loop
+        muted
+        playsInline
+        controls
+        preload="metadata"
+        aria-label={`${project.title} preview`}
+        className="rounded-lg shadow-md w-full aspect-video object-contain mb-4"
       />
+    ) : (
+      project.images?.length === 1 && (
+        <img
+          src={project.images[0]}
+          alt={`${project.title} preview`}
+          className="rounded-lg shadow-md w-full object-cover mb-4"
+        />
+      )
     )}
     {project.images?.length > 1 && (
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mb-4">
